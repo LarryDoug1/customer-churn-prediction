@@ -31,7 +31,7 @@ X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
 models = {
-    "LogisticRegression": LogisticRegression(max_iter=1000, random_state=42),
+    "LogisticRegression": LogisticRegression(max_iter=2000, random_state=42, solver="saga"),
     "RandomForest": RandomForestClassifier(n_estimators=200, max_depth=12, random_state=42, n_jobs=-1),
     "XGBoost": XGBClassifier(n_estimators=200, max_depth=8, learning_rate=0.1, random_state=42, eval_metric="logloss"),
     "NeuralNetwork": MLPClassifier(hidden_layer_sizes=(128, 64, 32), max_iter=500, random_state=42),
@@ -50,7 +50,7 @@ for name, model in models.items():
         "model": name, "auc": round(auc, 4),
         "precision": round(report["1"]["precision"], 4),
         "recall": round(report["1"]["recall"], 4),
-        "f1": round(report["1"]["f1"], 4),
+        "f1": round(report["1"]["f1-score"], 4),
     })
     joblib.dump(model, f"models/{name}.pkl")
     print(f"{name}: AUC={auc:.4f}")

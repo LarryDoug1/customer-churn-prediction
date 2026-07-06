@@ -1,0 +1,5 @@
+model,auc,precision,recall,f1
+RandomForest,0.6925,0.5133,0.2893,0.37
+XGBoost,0.6828,0.517,0.3791,0.4374
+LogisticRegression,0.642,0.5714,0.02,0.0386
+NeuralNetwork,0.6145,0.4167,0.4239,0.4203
